@@ -4,6 +4,7 @@ entity Books : cuid,managed {
     Title : String;
     Author: Association to Authors;
    Chaptersid : Association to Chapters;
+   rid : Association to Remarks;
 }
 
 entity Authors : cuid,managed {
@@ -13,9 +14,15 @@ entity Authors : cuid,managed {
 }
 
 entity Chapters : cuid,managed {
-        Chaptersid : Association to many Books 
-                   on Chaptersid.Chaptersid = $self; 
+        books : Association to many Books 
+                   on books.Chaptersid = $self; 
         number   : Integer;
+
+}
+
+entity Remarks : cuid,managed {
+    Reason : String;
+    books : Composition of many Books on books.rid = $self;
 
 }
     
